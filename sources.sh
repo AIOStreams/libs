@@ -41,5 +41,5 @@ v_libdisplay_info=c67a3e9bedb05ab61c7443704a1a107e76254595 # 0.4.0
 
 ## Our forks: the tagged commit and the upstream one it builds on
 v_ffmpeg=9f0cc7afcc16f07bbc6d618367cbd14bf54e97b9 # aiostreams-20261116, on 4dbee3b241
-v_libass=77731e1160d4d1327780b384a169df7857ee17e4 # aiostreams-20261117, on f61db567e6, after 0.17.5
+v_libass=e4264bee846809fd7e1795dd5e6433aee46d4bc2 # aiostreams-20261130, on f61db567e6, after 0.17.5
 v_mpv=aeb726b441fd36b1ad4c2d34699e9e2ac0bb8a5f # aiostreams-20261116, on 543a8c2c59
