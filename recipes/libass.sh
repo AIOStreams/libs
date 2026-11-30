@@ -6,4 +6,5 @@ case $platform in
 	linux) link=(--enable-static --disable-shared --enable-fontconfig) ;;
 	*) link=(--enable-static --disable-shared) ;;
 esac
-configure_build --with-pic "${link[@]}" --enable-libunibreak --disable-require-system-font-provider
+configure_build --with-pic "${link[@]}" --enable-libunibreak --disable-require-system-font-provider \
+	CPPFLAGS="$CPPFLAGS -DNDEBUG"
