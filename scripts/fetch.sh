@@ -78,6 +78,7 @@ pins () {
 		freetype2) echo v_freetype ;;
 		shaderc) echo v_shaderc v_glslang v_spirv_tools v_spirv_headers ;;
 		spirv-cross) echo v_vulkan ;;
+		droid-sans-fallback) ;;
 		*) echo v_${1//-/_} ;;
 	esac
 }
