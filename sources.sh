@@ -10,6 +10,8 @@ v_sdk_build_tools=35.0.0
 v_gas_preprocessor=ac1836309c2e77023c228b7184485597286289d3
 v_llvm_mingw=20261006
 v_llvm_mingw_sha256=5f9c6ed95b2d4bdb2869a488c5fd5857fbdabcf288a0aa3eb1da43f6a08d8ab4
+v_zig=0.16.0
+v_zig_sha256=70e49664a74374b48b51e6f3fdfbf437f6395d42509050588bd49abe52ba3d00
 
 ## Libraries
 v_lua=5.2.4

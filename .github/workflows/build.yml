@@ -25,6 +25,7 @@ jobs:
           - { platform: windows, arch: aarch64 }
           - { platform: macos, arch: arm64 }
           - { platform: macos, arch: x86_64 }
+          - { platform: linux-softfp, arch: armv7l }
     steps:
       - uses: actions/checkout@v7
 
@@ -34,6 +35,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y autoconf automake libtool pkg-config ninja-build nasm
           pipx install meson==1.12.1
+      - name: Install the linker for 32-bit ARM
+        if: matrix.platform == 'linux-softfp'
+        run: sudo apt-get install -y binutils-arm-linux-gnueabihf
       - name: Install the build tools
         if: runner.os == 'macOS'
         run: |
