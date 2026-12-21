@@ -1,0 +1,33 @@
+From 0cb6b9da00c18197fc3f8fecab602697f63a5ed4 Mon Sep 17 00:00:00 2001
+From: Viren070 <viren070@protonmail.com>
+Date: Mon, 21 Dec 2026 02:02:51 +0000
+Subject: [PATCH] [hvf] Check the system version on tvOS, watchOS and visionOS
+ too.
+
+The check named macOS and iOS alone, so on other systems it passed on
+versions before libhvf's, whose functions are then missing.
+
+* src/hvf/hvfobjs.h (HVF_IS_AVAILABLE): Add tvOS 18.4, watchOS 11.4 and
+visionOS 2.4, as in `hvf/Scaler.h`.
+---
+ src/hvf/hvfobjs.h | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/src/hvf/hvfobjs.h b/src/hvf/hvfobjs.h
+index ae9c905..cf4acd2 100644
+--- a/src/hvf/hvfobjs.h
++++ b/src/hvf/hvfobjs.h
+@@ -92,7 +92,12 @@ FT_BEGIN_HEADER
+   /* BEWARE: Only use this as `if ( HVS_IS_AVAILABLE ) ...`   */
+   /*         Any deviation from this form (also including     */
+   /*         negation) causes `clang` to emit a warning.      */
+-#define HVF_IS_AVAILABLE  __builtin_available( macOS 15.4, iOS 18.4, * )
++#define HVF_IS_AVAILABLE  __builtin_available( macOS 15.4,    \
++                                               iOS 18.4,      \
++                                               tvOS 18.4,     \
++                                               watchOS 11.4,  \
++                                               visionOS 2.4,  \
++                                               * )
+ 
+ #else
+ 

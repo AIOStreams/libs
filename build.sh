@@ -67,6 +67,7 @@ inputs () {
 		cat "$root/recipes/$1.sh" "$root/scripts/recipe.sh"
 		declare -f toolchain crossfile cmake_toolchain_file collect_licenses
 		for pin in $(pins $1) v_sdk v_ndk v_ndk_n v_gas_preprocessor v_llvm_mingw v_zig; do echo "$pin=${!pin}"; done
+		cat "$root/patches/$1"/*.patch 2>/dev/null || true
 		for dep in ${!needs}; do cat "$prefix_dir/.built/$dep"; done
 	} | sha256 | cut -d' ' -f1
 }

@@ -55,7 +55,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: prefix/${{ matrix.platform }}-${{ matrix.arch }}
-          key: ${{ matrix.platform }}-${{ matrix.arch }}-${{ hashFiles('sources.sh', 'build.sh', 'scripts/**', 'recipes/**') }}
+          key: ${{ matrix.platform }}-${{ matrix.arch }}-${{ hashFiles('sources.sh', 'build.sh', 'scripts/**', 'recipes/**', 'patches/**') }}
           restore-keys: ${{ matrix.platform }}-${{ matrix.arch }}-
 
       - name: Build
@@ -85,7 +85,7 @@ jobs:
       - name: Install the build tools and the system libraries
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends autoconf automake libtool make gcc g++ pkg-config \
+          apt-get install -y --no-install-recommends autoconf automake libtool make gcc g++ patch pkg-config \
             ninja-build nasm cmake git curl ca-certificates python3 python3-pip xz-utils bzip2 patchelf hwdata \
             libva-dev libdrm-dev libegl-dev libpulse-dev libasound2-dev libfontconfig-dev
           pip3 install --break-system-packages meson==1.12.1 jsonschema jinja2
@@ -95,7 +95,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: prefix/linux-${{ matrix.arch }}
-          key: linux-${{ matrix.arch }}-${{ hashFiles('sources.sh', 'build.sh', 'scripts/**', 'recipes/**') }}
+          key: linux-${{ matrix.arch }}-${{ hashFiles('sources.sh', 'build.sh', 'scripts/**', 'recipes/**', 'patches/**') }}
           restore-keys: linux-${{ matrix.arch }}-
 
       - name: Build
@@ -126,7 +126,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: prefix/${{ matrix.platform }}-*
-          key: ${{ matrix.platform }}-${{ hashFiles('sources.sh', 'build.sh', 'scripts/**', 'recipes/**') }}
+          key: ${{ matrix.platform }}-${{ hashFiles('sources.sh', 'build.sh', 'scripts/**', 'recipes/**', 'patches/**') }}
           restore-keys: ${{ matrix.platform }}-
 
       - name: Build

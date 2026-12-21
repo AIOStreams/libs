@@ -1,4 +1,5 @@
-# fetch <name>: a library's pinned source in deps/<name>, fetched again when its pins change.
+# fetch <name>: a library's pinned source in deps/<name> with patches/<name>/*.patch applied, fetched again when
+# its pins or patches change.
 
 # <dir> <url> <commit> [folder...]
 clone_at () {
@@ -17,10 +18,14 @@ unpack () {
 
 fetch () (
 	mkdir -p "$root/deps" && cd "$root/deps"
-	local pin source=
+	local pin patch source=
 	for pin in $(pins $1); do source+="$pin=${!pin}"$'\n'; done
+	for patch in "$root/patches/$1"/*.patch; do
+		[ -f "$patch" ] || continue
+		source+="${patch##*/} $(sha256 <"$patch" | cut -d' ' -f1)"$'\n'
+	done
 	if [ -d "$1" ] && [ "$(cat "$1/.source" 2>/dev/null)"$'\n' != "$source" ]; then
-		msg "$1's pin changed"
+		msg "$1's pins or patches changed"
 		rm -rf "$1"
 	fi
 	[ -d "$1" ] && return
@@ -75,6 +80,10 @@ fetch () (
 		zlib) unpack $1.part J https://github.com/madler/zlib/releases/download/v$v_zlib/zlib-$v_zlib.tar.xz ;;
 		*) die "No source for $1" ;;
 	esac
+	for patch in "$root/patches/$1"/*.patch; do
+		[ -f "$patch" ] || continue
+		patch -d $1.part -p1 -s <"$patch"
+	done
 	printf %s "$source" >"$1.part/.source"
 	mv "$1.part" "$1"
 )
