@@ -1,9 +1,10 @@
 # fetch <name>: a library's pinned source in deps/<name>, fetched again when its pins change.
 
-# <dir> <url> <commit>
+# <dir> <url> <commit> [folder...]
 clone_at () {
 	git init -q "$1"
-	git -C "$1" fetch -q --depth 1 "$2" "$3"
+	if [ $# -gt 3 ]; then git -C "$1" sparse-checkout set "${@:4}"; fi
+	git -C "$1" fetch -q --depth 1 ${4:+--filter=blob:none} "$2" "$3"
 	git -C "$1" checkout -q FETCH_HEAD
 	git -C "$1" submodule -q update --init --recursive
 }
@@ -27,6 +28,11 @@ fetch () (
 	# Apart first, so an interrupted download starts over.
 	rm -rf "$1.part"
 	case $1 in
+		angle)
+			clone_at $1.part https://github.com/WebKit/WebKit $v_angle Source/ThirdParty/ANGLE Configurations Tools/ccache
+			# Licences are read from the top of a library's folder.
+			cp $1.part/Source/ThirdParty/ANGLE/LICENSE $1.part/
+			;;
 		dav1d) clone_at $1.part https://github.com/videolan/dav1d $v_dav1d ;;
 		dovi) clone_at $1.part https://github.com/quietvoid/dovi_tool $v_dovi ;;
 		ffmpeg) clone_at $1.part https://github.com/AIOStreams/FFmpeg $v_ffmpeg ;;

@@ -2,7 +2,7 @@
 
 [![Build Status](https://github.com/AIOStreams/libs/actions/workflows/build.yml/badge.svg?branch=library)](https://github.com/AIOStreams/libs/actions/workflows/build.yml)
 
-The native libraries [AIOStreams](https://github.com/Viren070/AIOStreams)' apps play video with: libmpv, with FFmpeg, libass, libplacebo and the libraries they use, for Android, Windows, macOS and Linux, and libass alone for the TV apps' renderer. Every source is pinned, and each push to `library` publishes all of it as one release. Our changes to mpv, FFmpeg and libass live in AIOStreams' forks of them ([below](#our-changes)).
+The native libraries [AIOStreams](https://github.com/Viren070/AIOStreams)' apps play video with: libmpv, with FFmpeg, libass, libplacebo and the libraries they use, for Android, Windows, macOS and Linux, libass alone for the TV apps' renderer, and ANGLE with libass for the iOS and tvOS apps' renderer. Every source is pinned, and each push to `library` publishes all of it as one release. Our changes to mpv, FFmpeg and libass live in AIOStreams' forks of them ([below](#our-changes)).
 
 ## Releases
 
@@ -15,11 +15,14 @@ Each release is tagged `<yyyymmdd>-<commit>` and holds:
 | `libs-macos-<arch>.zip` | `libmpv.2.dylib` with FFmpeg's and MoltenVK's dylibs for arm64 and x86_64, for macOS 11 and later, each finding the others beside it through `@rpath`, and each library's licence in `licenses` | The desktop app on macOS |
 | `libs-linux-<arch>.zip` | `libmpv.so.2` and FFmpeg's libraries for x86_64 and aarch64, for glibc 2.39 and later, each finding the others beside it, and each library's licence in `licenses`. They load libva, libdrm, EGL, PulseAudio, ALSA and fontconfig from the system | The desktop app on Linux |
 | `libs-linux-softfp-armv7l.zip` | libass and the libraries it needs, FreeType, FriBidi, HarfBuzz, libunibreak and zlib, as static libraries for 32-bit ARM Linux with glibc 2.17 and later and the soft-float calling convention, with libass's headers in `include` and each library's licence in `licenses` | The renderer the TV apps draw with |
+| `libs-ios.zip`, `libs-tvos.zip` | ANGLE, WebKit's copy with its Metal backend alone, and libass with FreeType, FriBidi, HarfBuzz and libunibreak, as static xcframeworks for iOS and tvOS 17.4 and later, each for arm64 devices and arm64 and x86_64 simulators, and each library's licence in `licenses`. `ANGLE.xcframework` holds the EGL and OpenGL ES functions with their headers, and `libass.xcframework` libass's headers. Linking them needs the Metal, QuartzCore, IOSurface, CoreGraphics, Foundation, CoreText and CoreFoundation frameworks, libc++, libz, libbz2 and libiconv | The renderer the iOS and tvOS apps draw with |
 | `SHA256SUMS` | Every file's SHA-256 | |
 
 The release notes list the pinned version of each source. Each package's `licenses/index.json` lists its libraries with their pins and licence files, for the apps' licence pages.
 
 On Linux, libmpv has no X11 or Wayland code: it decodes with VA-API through the GPU's render node, which an app passes to the render API as `MPV_RENDER_PARAM_DRM_DISPLAY_V2` with `render_fd` set. Its TLS is Mbed TLS, which needs `tls-ca-file` pointed at the system's certificates.
+
+On iOS and tvOS, ANGLE's own Metal shaders are compiled into its library, so nothing ships beside it. It offers OpenGL ES 3.0 on Apple GPUs from the A11 on and in the simulators, and only 2.0 on the A8 and A10X of the Apple TV HD and the first Apple TV 4K. libass finds the system's fonts through CoreText.
 
 ## Layout
 
@@ -44,8 +47,9 @@ For example `./build.sh windows x86_64` writes `out/libs-windows-x86_64.zip`. Wi
 - **Linux** builds on Ubuntu 24.04 for its own architecture, with those tools, GCC, patchelf, hwdata and the development packages of libva, libdrm, EGL, PulseAudio, ALSA and fontconfig. CI builds in a bare `ubuntu:24.04` container, so nothing else on the machine gets linked in.
 - **linux-softfp** builds on Linux with those tools, CMake and binutils for `arm-linux-gnueabihf`. The build downloads [Zig](https://ziglang.org) itself, whose Clang links against glibc 2.17.
 - **macOS** builds on a Mac with Xcode, Rust, CMake, Python 3, [cargo-c](https://github.com/lu-zero/cargo-c) and Homebrew's autoconf, automake, libtool, pkg-config, meson, ninja, nasm, gnu-sed and coreutils.
+- **iOS and tvOS** build on a Mac with Xcode, Python 3 and those Homebrew tools. The build downloads Xcode's Metal toolchain itself when it's missing. Their architectures are slices, `arm64` for devices and `arm64-simulator` and `x86_64-simulator` for the simulators, and the package holds every slice built so far.
 
-CI builds each platform and architecture in its own job and keeps each build's prefix in the cache, so a release rebuilds only what changed.
+CI builds each platform and architecture in its own job, iOS's and tvOS's slices together, and keeps each build's prefix in the cache, so a release rebuilds only what changed.
 
 ## Our changes
 

@@ -30,7 +30,7 @@ meson_list () {
 	echo "[$list]"
 }
 
-# <system> <cpu family> <cpu> [more [binaries] lines]
+# <system> <cpu family> <cpu> [more [binaries] lines, or sections of their own]
 crossfile () {
 	cat >"$crossfile.tmp" <<-EOF
 		[built-in options]

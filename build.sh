@@ -9,7 +9,7 @@ root=$(cd "$(dirname "$0")" && pwd)
 
 usage () {
 	sed -n '2,4p' "$0" | cut -c3- >&2
-	echo "Platforms: $(cd "$root/scripts" && ls | sed -n 's/\.sh$//p' | grep -vx 'common\|fetch\|recipe' | xargs)" >&2
+	echo "Platforms: $(cd "$root/scripts" && ls | sed -n 's/\.sh$//p' | grep -vx 'apple\|common\|fetch\|recipe' | xargs)" >&2
 	exit 1
 }
 
@@ -26,7 +26,7 @@ while [ $# -gt 0 ]; do
 done
 [ $# -ge 2 ] || usage
 platform=$1 arch=$2 library=$3
-case $platform in common|fetch|recipe) usage ;; esac
+case $platform in apple|common|fetch|recipe) usage ;; esac
 [ -f "$root/scripts/$platform.sh" ] || usage
 . "$root/scripts/$platform.sh"
 [[ " $archs " == *" $arch "* ]] || die "$platform has no $arch, only $archs"
