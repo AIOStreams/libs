@@ -44,5 +44,5 @@ v_angle=0eba3b386945ba6f28574c05aa3ad9bc2dc6c248 # WebKit-7624.5.3.10.4
 
 ## Our forks: the tagged commit and the upstream one it builds on
 v_ffmpeg=9f0cc7afcc16f07bbc6d618367cbd14bf54e97b9 # aiostreams-20261116, on 4dbee3b241
-v_libass=e4264bee846809fd7e1795dd5e6433aee46d4bc2 # aiostreams-20261130, on f61db567e6, after 0.17.5
+v_libass=f6893315dc7dc8d17a3669b29ac2578f1e2f1bc9 # aiostreams-20261225, on f61db567e6, after 0.17.5
 v_mpv=b0d9d2701638838e32d25d2d46473c838545623c # aiostreams-20261210, on 543a8c2c59
